@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animation</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        @font-face {
+            font-family: "Avantt";
+            src: url("fonts/Avantt.woff2") format("woff2"), url("fonts/Avantt.woff") format("woff");
+        }
+
+        body {
+            font-family: "Avantt", sans-serif;
+        }
+
+        .slide.is-active {
+            pointer-events: auto;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(8px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section class="h-screen flex items-center justify-center text-center bg-[#f7f7f7]">
+        <div>
+            <h1 style="font-size: clamp(2rem, 5vw, 4rem);font-weight: 700;color: #191423;line-height: 1.15;">
+
+            <div style="margin-top: 2.5rem; animation: bounce 1.6s infinite">↓</div>
+        </div>
+    </section>
+    <div id="progress-dots"
+        class="fixed right-7 top-1/2 -translate-y-1/2 flex flex-col gap-2.5 z-99 opacity-0 transition-opacity duration-400">
+        <div class="pdot active w-2 h-2 rounded-full bg-black/20 border-2 border-black/25 transition-all duration-300 cursor-pointer"
+            data-i="0"></div>
+        <div class="pdot w-2 h-2 rounded-full bg-black/20 border-2 border-black/25 transition-all duration-300 cursor-pointer"
+            data-i="1"></div>
+        <div class="pdot w-2 h-2 rounded-full bg-black/20 border-2 border-black/25 transition-all duration-300 cursor-pointer"
+            data-i="2"></div>
+        <div class="pdot w-2 h-2 rounded-full bg-black/20 border-2 border-black/25 transition-all duration-300 cursor-pointer"
+            data-i="3"></div>
+    </div>
+    <div id="pin-wrapper" class="h-[500vh]">
+        <div id="pin-sticky" class="sticky top-0 h-screen overflow-hidden flex items-center justify-center">
+            <div class="slide absolute inset-0 flex items-center justify-center px-4 py-[70px] opacity-0 pointer-events-none will-change-transform"
+                id="slide-0">
+                <div class="flex items-center gap-4 max-w-[1140px] w-full px-4">
+                    <div class="w-full max-w-[520px] min-h-[675px] rounded-2xl px-[26px] py-8 flex flex-col gap-[26px] shrink-0"
+                        style="background: #6fffa8">
+                        <div style="display: flex; flex-direction: column; gap: 26px">
+                            <span class="text-dark" style="font-weight: 600; font-size: 26px; line-height: 130%">Real
+                                Time Tax</span>
+                            <div style="display: flex; flex-direction: column; gap: 8px">
+                                <p class="text-dark" style="font-size: 16px;line-height: 150%;padding-right: 12px;">
+                                    Our app will give you your live tax position which will be
+                                    the actual tax amount owed across multiple income streams,
+                                    to date. There will be no need to wait until the end of the
+                                    year to see what you owe, taking all of the anxiety of the
+                                    unknown away
+                                </p>
+                                <p class="text-dark" style="font-size: 16px; line-height: 150%">
+                                    All incoming and outgoing transactions will be updated in
+                                    real time, along with any deductions or credits, which means
+                                    users will have the most up to date figure every time they
+                                    open the app.
+                                </p>
+                                <p class="text-dark" style="font-size: 16px; line-height: 150%">
+                                    For most people their tax bill can be their biggest
+                                    outgoing. Waiting up to 20 months from the point of income
+                                    to finding out the final tax bill can make things hard to
+                                    plan
+                                </p>
+                                <p class="text-dark" style="font-size: 16px; line-height: 150%">
+                                    And with HMRC's Making Tax Digital initiative, businesses
+                                    will soon be required to report their income every quarter -
+                                    making up to date record keeping a necessity
+                                </p>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 26px">
+                            <span class="text-dark" style="font-weight: 600; font-size: 26px; line-height: 130%">
+                                Live tracking of the tax return
+                            </span>
+                            <p class="text-dark" style="font-size: 16px; line-height: 150%">
+                                Once submitted, users will be kept in the loop on the progress
+                                of their return, every step of the way. Our system is
+                                integrated with HMRC and alerts will be sent to the user to
+                                take action where and when required.
+                            </p>
+                        </div>
+                    </div>
+                    <img src="images/img.png" alt="Real Time Tax"
+                        class="w-[604px] h-[675px] object-cover rounded-xl shrink-0" />
+                </div>
+            </div>
+            <div class="slide absolute inset-0 flex items-center justify-center px-4 py-[70px] opacity-0 pointer-events-none will-change-transform"
+                id="slide-1">
+                <div class="flex items-center gap-4 max-w-[1140px] w-full px-4">
+                    <div class="w-full max-w-[520px] min-h-[675px] rounded-2xl px-[26px] py-8 flex flex-col gap-[26px] shrink-0"
+                        style="background: #6621e9; min-height: 700px">
+                        <div style="display: flex; flex-direction: column; gap: 26px">
+                            <span class="text-light" style="font-weight: 600; font-size: 26px; line-height: 130%">
+                                Multiple Incomes in one place
+                            </span>
+                            <div style="display: flex; flex-direction: column; gap: 8px">
+                                <p class="text-light" style="font-size: 16px;line-height: 150%;padding-right: 12px;">
+                                    Importing income and outgoings across multiple income
+                                    streams is currently not possible on any other software, and
+                                    our app will automatically highlight expenses eligible for a
+                                    refund.
+                                </p>
+                                <p class="text-light" style="font-size: 16px; line-height: 150%">
+                                    Multiple incomes can include anything from salary, property,
+                                    capital gains, self employment, overseas income, dividends
+                                    &amp; interest or tax credits.
+                                </p>
+                                <p class="text-light" style="font-size: 16px; line-height: 150%">
+                                    We'll show the tax breakdown per income type and our app
+                                    will even calculate an overall aggregated tax calculation.
+                                </p>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 26px">
+                            <span class="text-light" style="font-weight: 600; font-size: 26px; line-height: 130%">
+                                Live tax admin support
+                            </span>
+                            <div style="display: flex; flex-direction: column; gap: 8px">
+                                <p class="text-light" style="font-size: 16px; line-height: 150%">
+                                    Users on the premium subscription tier will be paired with a
+                                    tax advisor to help them with the entire process. Our
+                                    experts will help plan their business and taxes to make sure
+                                    they stay as tax efficient as possible.
+                                </p>
+                                <p class="text-light" style="font-size: 16px; line-height: 150%">
+                                    Our in-app function will enable them to ask questions and
+                                    get real time answers on any tax issues they may be facing,
+                                    with sector specific tax assistants on hand to provide
+                                    valuable insight.
+                                </p>
+                                <p class="text-light" style="font-size: 16px; line-height: 150%">
+                                    We'll show the tax breakdown per income type and our app
+                                    will even calculate an overall aggregated tax calculation
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <img src="images/img2.png" alt="Multiple Incomes"
+                        class="w-[604px] h-[675px] object-cover rounded-xl shrink-0" style="height: 700px" />
+                </div>
+            </div>
+            <div class="slide absolute inset-0 flex items-center justify-center px-4 py-[70px] opacity-0 pointer-events-none will-change-transform"
+                id="slide-2">
+                <div class="flex items-center gap-4 max-w-[1140px] w-full px-4">
+                    <div class="w-full max-w-[520px] min-h-[675px] rounded-2xl px-[26px] py-8 flex flex-col gap-[26px] shrink-0"
+                        style="background: #ffabc7">
+                        <div style="display: flex; flex-direction: column; gap: 26px">
+                            <span class="text-dark" style="font-weight: 600; font-size: 26px; line-height: 130%">
+                                Bookkeeping
+                            </span>
+                            <div style="display: flex; flex-direction: column; gap: 8px">
+                                <p class="text-dark" style="font-size: 16px;line-height: 150%;padding-right: 12px;">
+                                    We'll enable people to reconcile all of their transactions
+                                    in one place. Our app will import and categorise bank feeds
+                                    to determine which of the expenses qualify. That means less
+                                    time spent worrying about tax rules and more time spent
+                                    doing the things they enjoy.
+                                </p>
+                                <p class="text-dark" style="font-size: 16px; line-height: 150%">
+                                    Our banking level secure encryption cloud storage, will
+                                    store expense receipts in order to ensure that the tax
+                                    return is fully compliant in case of any HMRC enquiries.
+                                </p>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 26px">
+                            <span class="text-dark" style="font-weight: 600; font-size: 26px; line-height: 130%">
+                                Live tax admin support</span>
+                            <div style="display: flex; flex-direction: column; gap: 8px">
+                                <p class="text-dark" style="font-size: 16px; line-height: 150%">
+                                    All of the income and outgoings will be tracked so that the
+                                    self assessment income reporting can be completed in the
+                                    app.
+                                </p>
+                                <p class="text-dark" style="font-size: 16px; line-height: 150%">
+                                    Because Pie is a registered tax agent with HMRC, it will be
+                                    able to send off your self-assessments directly to HMRC
+                                    without needing to leave or download the data outside of the
+                                    app.
+                                </p>
+                                <p class="text-dark" style="font-size: 16px; line-height: 150%">
+                                    Users will also have the option to pay a £59 checking fee to
+                                    have their return reviewed and checked by tax assistants,
+                                    that will have been trained and certified by our in house
+                                    CIMA qualified accountancy practice.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <img src="images/img3.png" alt="Bookkeeping"
+                        class="w-[604px] h-[675px] object-cover rounded-xl shrink-0" />
+                </div>
+            </div>
+            <div class="slide absolute inset-0 flex items-center justify-center px-4 py-[70px] opacity-0 pointer-events-none will-change-transform"
+                id="slide-3">
+                <div class="flex items-center gap-4 max-w-[1140px] w-full px-4">
+                    <div class="w-full max-w-[520px] min-h-[675px] rounded-2xl px-[26px] py-8 flex flex-col gap-[26px] shrink-0"
+                        style="background: #026070; min-height: 736px">
+                        <div style="display: flex; flex-direction: column; gap: 26px">
+                            <span class="text-light" style="font-weight: 600; font-size: 26px; line-height: 130%">
+                                Invoicing
+                            </span>
+                            <div style="display: flex; flex-direction: column; gap: 8px">
+                                <p class="text-light" style="font-size: 16px;line-height: 150%;padding-right: 12px;">
+                                    Pie will allow users to send digital invoices to their
+                                    customers, on the go. There will be one place to manage all
+                                    clients and invoicing, allowing them to run their business
+                                    whilst getting paid faster. Invoice payments will be
+                                    trackable with automated payment reminders to debtors. This
+                                    section will also allow users to view monthly revenue and
+                                    track year on year changes
+                                </p>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 26px">
+                            <span class="text-light" style="font-weight: 600; font-size: 26px; line-height: 130%">
+                                Insights on your income
+                            </span>
+                            <p class="text-light" style="font-size: 16px; line-height: 150%">
+                                Our app will analyse data and provide insights into things
+                                like the biggest expenses and how these fluctuate on a monthly
+                                or yearly basis and even tell users how they're performing in
+                                comparison to their peers and highlight any areas where they
+                                could improve efficiency
+                            </p>
+                        </div>
+                    </div>
+                    <img src="images/img4.png" alt="Invoicing"
+                        class="w-[604px] h-[675px] object-cover rounded-xl shrink-0" style="height: 736px" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        const slides = gsap.utils.toArray(".slide");
+        const dotsWrap = document.getElementById("progress-dots");
+        const TOTAL = slides.length;
+        let current = -1;
+        function goTo(idx, fromBelow) {
+            if (idx === current) return;
+            const prev = current;
+            current = idx;
+            if (prev >= 0) {
+                gsap.to(slides[prev], {
+                    opacity: 0,
+                    y: fromBelow ? -40 : 40,
+                    duration: 0.45,
+                    ease: "power2.in",
+                    onComplete: () => slides[prev].classList.remove("is-active"),
+                });
+            }
+            slides[idx].classList.add("is-active");
+            gsap.fromTo(
+                slides[idx],
+                { opacity: 0, y: fromBelow ? 50 : -50 },
+                { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" },
+            );
+
+        }
+        ScrollTrigger.create({
+            trigger: "#pin-wrapper",
+            start: "top 85%",
+            onEnter: () => {
+                dotsWrap.classList.add("visible");
+                goTo(0, true);
+            },
+            onLeaveBack: () => {
+                dotsWrap.classList.remove("visible");
+                current = -1;
+                gsap.set(slides, { opacity: 0 });
+            },
+        });
+        ScrollTrigger.create({
+            trigger: "#pin-wrapper",
+            start: "top top",
+            end: "bottom bottom",
+            onUpdate(self) {
+                const idx = Math.min(TOTAL - 1, Math.floor(self.progress * TOTAL));
+                const dir = idx > current; // true = scrolling down
+                goTo(idx, dir);
+            },
+        });
+
+    </script>
+</body>
+
+</html>
